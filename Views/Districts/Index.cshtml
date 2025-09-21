@@ -1,0 +1,73 @@
+﻿@model IEnumerable<DisInfo.Models.District>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DisName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TotalPopulation)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreateDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsCapital)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ImageUrl)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DisName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalPopulation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsCapital)
+            </td>
+            <td>
+               <img src="@item.ImageUrl" height="100" width="100" />
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+
+                @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" >  <strong>Thana Name</strong> </td>
+            <td colspan="3"><strong>Thana Location</strong> </td>
+        </tr>
+
+        foreach (var thanaItem in item.Thanas)
+        {
+
+
+            <tr>
+                <td colspan="3">@thanaItem.ThaName</td>
+                <td colspan="3">@thanaItem.ThaLocation</td>
+            </tr>
+
+        }
+    }
+
+</table>

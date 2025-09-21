@@ -1,0 +1,58 @@
+﻿@model DisInfo.Models.District
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>District</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.DisName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DisName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TotalPopulation)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TotalPopulation)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreateDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreateDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsCapital)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsCapital)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ImageUrl)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ImageUrl)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,129 @@
+﻿@model DisInfo.Models.District
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create</h2>
+
+
+
+@using (Html.BeginForm("Create", "Districts",FormMethod.Post,new
+{
+    enctype = "multipart/form-data"
+}))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>District</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.DisName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.DisName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.DisName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TotalPopulation, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TotalPopulation, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TotalPopulation, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CreateDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CreateDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CreateDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsCapital, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.IsCapital)
+                    @Html.ValidationMessageFor(model => model.IsCapital, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+           File:
+            <div class="col-md-10">
+               <input type="file" name="File" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+
+    <button id="add_thana" class="btn bg-success">Add </button>
+    <table id="thana_table">
+        <tr>
+            <td>
+                <label style="width:200px">ThaName</label>
+                <input type="text" name="Thanas[0].ThaName" />
+            </td>
+            <td>
+                <label style="width:200px">ThaLocation</label>
+                <input type="text" name="Thanas[0].ThaLocation" />
+            </td>
+            <td>
+                <button class="Thana_Create_Delete">Delete</button>
+            </td>
+        </tr>
+    </table>
+
+    <input type="submit" value="send value" />
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+
+    <script>
+        $("body").on("click", "#add_thana", function (e) {
+            e.preventDefault();
+            var totalRow = $("#thana_table tr").length;
+
+            var tr = `<tr>
+    <td>
+        <label style="width:200px">ThaName</label>
+        <input type="text" name="Thanas[${totalRow}].ThaName" />
+    </td>
+    <td>
+        <label style="width:200px">ThaLocation</label>
+        <input type="text" name="Thanas[${totalRow}].ThaLocation" />
+    </td>
+    <td>
+        <button class="Thana_Create_Delete">Delete</button>
+    </td>
+</tr>`;
+
+            $("#thana_table").append(tr);
+
+        });
+
+
+        $("body").on("click", ".Thana_Create_Delete", function (e) {
+
+            $(this).parent().parent().remove();
+        });
+       
+
+    </script>
+
+   
+}
